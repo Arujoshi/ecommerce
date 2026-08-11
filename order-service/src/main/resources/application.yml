@@ -19,11 +19,11 @@
 #  payments:
 #    # "stripe" uses real Stripe PaymentIntents (test keys work).
 #    # "mock" simulates payment locally - DEV/DEMO ONLY, no real gateway involved.
-#    mode: ${PAYMENTS_MODE:stripe}
+#    mode: ${PAYMENTS_MODE:stripe}git
 #    stripe-secret-key: ${STRIPE_SECRET_KEY}
 
 server:
-  port: 8083
+  port: ${PORT:8083}
 
 spring:
   application:

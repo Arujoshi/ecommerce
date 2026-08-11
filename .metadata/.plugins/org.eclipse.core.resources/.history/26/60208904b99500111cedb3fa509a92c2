@@ -1,0 +1,19 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/user_db
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:Jimin@123}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:7fK9mP2xQ8vL4nR6tY3wZ5aB1cD8eF0g}
+    expiration-ms: 86400000

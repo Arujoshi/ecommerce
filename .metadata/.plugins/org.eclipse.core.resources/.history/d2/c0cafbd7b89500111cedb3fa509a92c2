@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:7fK9mP2xQ8vL4nR6tY3wZ5aB1cD8eF0g}
+  services:
+    user: ${USER_SERVICE_URL:http://localhost:8081}
+    product: ${PRODUCT_SERVICE_URL:http://localhost:8082}
+    order: ${ORDER_SERVICE_URL:http://localhost:8083}
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:5173"
+            allowedMethods: [GET, POST, PUT, DELETE, PATCH, OPTIONS]
+            allowedHeaders: "*"
+            allowCredentials: true
+      routes:
+        - id: user-service
+          uri: ${app.services.user}
+          predicates:
+            - Path=/api/auth/**,/api/users/**,/api/admin/users/**,/api/admin/stats/users
+        - id: product-service
+          uri: ${app.services.product}
+          predicates:
+            - Path=/api/products/**,/api/categories/**,/api/shops/**,/api/admin/shops/**,/api/admin/products/**,/api/admin/stats/catalog
+        - id: order-service
+          uri: ${app.services.order}
+          predicates:
+            - Path=/api/orders/**,/api/admin/orders/**,/api/admin/stats/orders

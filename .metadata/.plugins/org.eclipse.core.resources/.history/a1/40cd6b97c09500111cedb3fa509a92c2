@@ -1,0 +1,48 @@
+#server:
+#  port: 8083
+#
+#spring:
+#  application:
+#    name: order-service
+#  datasource:
+#    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/order_db
+#    username: ${DB_USER}
+#    password: ${DB_PASSWORD}
+#  jpa:
+#    hibernate:
+#      ddl-auto: update
+#    open-in-view: false
+#
+#app:
+#  internal-token: ${INTERNAL_TOKEN:dev-internal-token}
+#  product-service-url: ${PRODUCT_SERVICE_URL:http://localhost:8082}
+#  payments:
+#    # "stripe" uses real Stripe PaymentIntents (test keys work).
+#    # "mock" simulates payment locally - DEV/DEMO ONLY, no real gateway involved.
+#    mode: ${PAYMENTS_MODE:stripe}
+#    stripe-secret-key: ${STRIPE_SECRET_KEY:sk_test_51U3KjsBbIwawZWIGAmqKIwaIYIDCHNSrmLF6rEeJ4oa61PHnRzEBeYa8Tq446YRFjovaB5mVnolwab2GIAzPAVzl00iYY7IBzH}
+
+server:
+  port: 8083
+
+spring:
+  application:
+    name: order-service
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST}:${DB_PORT:3306}/order_db
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+app:
+  internal-token: ${INTERNAL_TOKEN}
+  product-service-url: ${PRODUCT_SERVICE_URL}
+
+payments:
+  mode: ${PAYMENTS_MODE:stripe}
+  stripe-secret-key: ${STRIPE_SECRET_KEY}

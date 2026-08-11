@@ -1,0 +1,17 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: product-service
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/product_db
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:Jimin@123}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+app:
+  internal-token: ${INTERNAL_TOKEN:dev-internal-token}
