@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "frontend",
+      "runtimeExecutable": "D:\\Users\\aradhana.joshi\\tools\\node\\npm.cmd",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "D:\\Users\\aradhana.joshi\\Downloads\\ecommerce-app\\frontend",
+      "port": 5173
+    }
+  ]
+}
