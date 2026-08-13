@@ -43,6 +43,6 @@ app:
   internal-token: ${INTERNAL_TOKEN}
   product-service-url: ${PRODUCT_SERVICE_URL}
 
-payments:
-  mode: ${PAYMENTS_MODE:stripe}
-  stripe-secret-key: ${STRIPE_SECRET_KEY}
+  payments:
+    mode: ${PAYMENTS_MODE:stripe}
+    stripe-secret-key: ${STRIPE_SECRET_KEY}
