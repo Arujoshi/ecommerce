@@ -4,7 +4,7 @@ A full-stack e-commerce marketplace with a soft pastel, glassmorphism UI.
 
 - **Backend:** Java 17 · Spring Boot 3.3 microservices · REST APIs · JWT auth
 - **Frontend:** React 18 · Vite · Tailwind CSS · Framer Motion · Stripe Elements
-- **Database:** MySQL 8 (one schema per service) — H2 fallback profile for machines without MySQL
+- **Database:** MySQL 8 (one schema per service) - H2 fallback profile for machines without MySQL
 - **Payments:** Stripe PaymentIntents (test mode) with an optional mock mode for demos
 
 ## Architecture
@@ -24,7 +24,7 @@ A full-stack e-commerce marketplace with a soft pastel, glassmorphism UI.
 ```
 
 - The **gateway** validates JWTs once and forwards trusted `X-User-*` headers; client-supplied copies are stripped.
-- The **order service** never trusts client prices — it revalidates carts against the product service and snapshots name/price into order items.
+- The **order service** never trusts client prices - it revalidates carts against the product service and snapshots name/price into order items.
 - `/internal/**` endpoints are not routed by the gateway and require a shared service token.
 
 ## Roles
@@ -70,7 +70,7 @@ Open http://localhost:5173.
 ## Running without MySQL/Docker (H2 "local" profile)
 
 Each service ships an `application-local.yml` that uses a file-based **H2
-database in MySQL compatibility mode** — same code, same JPA mappings, zero
+database in MySQL compatibility mode** - same code, same JPA mappings, zero
 install. This is how the app runs on locked-down machines:
 
 ```
@@ -94,7 +94,7 @@ powershell -ExecutionPolicy Bypass -File .\start-all.ps1
 4. Pay with test card **4242 4242 4242 4242**, any future expiry, any CVC/ZIP.
    Use **4000 0000 0000 0002** to test a declined card (order stays PENDING).
 
-No Stripe keys? Set `PAYMENTS_MODE=mock` on the order service — checkout then
+No Stripe keys? Set `PAYMENTS_MODE=mock` on the order service - checkout then
 uses a clearly-labelled simulated payment (dev/demo only). The confirm endpoint
 still runs the same server-side verification path.
 
